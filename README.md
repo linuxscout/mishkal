@@ -78,7 +78,7 @@ git clone https://github.com/linuxscout/mishkal.git
 2. Install necessary packages:
 
 ```
-pip install -r miskal/requirements.txt
+pip install -r requirements.txt
 ```
 ## Requirments
     - pyarabic  : basic arabic library
@@ -111,10 +111,18 @@ Mishkal provides:
   python interfaces/gui/mishkal-gui.py
   ```
 ### Web server (linux, windows)
-  ``` python3 interfaces/web/mishkal-webserver```
-  
-  * serving on 0.0.0.0:8080 view at http://127.0.0.1:8080
-  * open in your browser the URL: http://127.0.0.1:8080
+
+The Paste server (`interfaces/web/mishkal-webserver.py`) and the libraries it
+uses are Python 2 only, so it does not run on Python 3. Use the Flask interface:
+
+```
+pip install -r requirements.txt
+pip install -r interfaces/web/requirements.txt
+python3 interfaces/web/mishkal_flask.py
+```
+
+  * serving on 127.0.0.1:5000
+  * open in your browser the URL: http://127.0.0.1:5000
 
 ### Console (linux/windows)
 ```shell
