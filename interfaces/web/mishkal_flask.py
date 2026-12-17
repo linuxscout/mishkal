@@ -38,6 +38,13 @@ import locale;
 if locale.getpreferredencoding().upper() != 'UTF-8': 
     locale.setlocale(locale.LC_ALL, 'ar_DZ.UTF-8')
 
+# mishkal_config points LOGGING_FILE at the deployment directory
+# (/var/www/html/mishkal); in a plain clone that path is not there, so log
+# inside this directory instead.
+if not os.path.isdir(os.path.dirname(LOGGING_FILE)):
+    LOGGING_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "demo.log")
+os.makedirs(os.path.dirname(LOGGING_FILE), exist_ok=True)
+
 if MODE_DEBUG:
     # to rotate log 
     try:
